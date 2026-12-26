@@ -1,0 +1,17 @@
+{
+  "name": "KBfit — private image compressor",
+  "short_name": "KBfit",
+  "description": "Compress JPG, PNG and WebP images to an exact KB limit, right in your browser.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f1e7",
+  "theme_color": "#f4f1e7",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

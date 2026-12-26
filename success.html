@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order confirmed — KBfit Pro</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f1e7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="success-page">
+  <header class="sub-header">
+    <div class="wrap sub-header-inner">
+      <a class="brand" href="./" aria-label="KBfit home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#d8ff3e"/>
+          <path d="M10.5 7.5v17M12.2 16.2l8.3-8.2M13.3 14.2l8 10.2" fill="none" stroke="#131611" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">KBfit</span>
+      </a>
+      <span class="secure-note">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8.5" rx="2"/><path d="M7 9V6.5a3 3 0 016 0V9"/></svg>
+        <span data-i18n="success.secure">Secure order</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="success-main">
+    <section class="success-card" aria-labelledby="successTitle">
+      <div class="success-icon is-loading" id="successIcon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></svg>
+      </div>
+      <p class="eyebrow" data-i18n="pricing.pro.name">Pro</p>
+      <h1 id="successTitle" data-i18n="success.title">Payment received.</h1>
+      <p class="success-lead" id="successLead" data-i18n="success.lead">Your KBfit Pro license is being prepared below. Keep this page open for a moment.</p>
+      <p class="success-status" id="successStatus" role="status" aria-live="polite"></p>
+
+      <div class="success-key-panel" id="keyPanel" hidden>
+        <p class="success-key-label" data-i18n="success.ready">Your KBfit Pro key is ready.</p>
+        <code class="success-key" id="successKey"></code>
+        <div class="success-actions">
+          <button type="button" class="btn btn-outline" id="copyKeyBtn" data-i18n="success.copy">Copy key</button>
+          <a class="btn btn-lime" href="./#tool" data-i18n="success.start">Start compressing →</a>
+        </div>
+        <p class="success-active" id="activeNote" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.3 3.3 7.7-7.7"/></svg>
+          <span data-i18n="success.activated">Pro is now active on this browser. You can also copy the key to another device.</span>
+        </p>
+      </div>
+
+      <button type="button" class="btn btn-outline retry-btn" id="retryBtn" hidden data-i18n="success.retry">Check again</button>
+
+      <div class="success-help">
+        <p data-i18n="success.help">Need a hand with your order?</p>
+        <a href="mailto:hello@kbfit.app" data-support-link>hello@kbfit.app</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sub-footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> KBfit</span>
+      <a href="./#pricing">KBfit Pro</a>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="js/success.js"></script>
+</body>
+</html>

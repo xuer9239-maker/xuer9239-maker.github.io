@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /success.html
+
+Sitemap: https://xuer9239-maker.github.io/sitemap.xml
