@@ -56,6 +56,15 @@ const els = {
   upgradeDialog: $('#upgradeDialog'),
   upgradeTitle: $('#upgradeTitle'),
   upgradeBody: $('#upgradeBody'),
+  payMethods: $('#payMethods'),
+  payTabWechat: $('#payTabWechat'),
+  payTabCard: $('#payTabCard'),
+  wechatPanel: $('#wechatPanel'),
+  cardPanel: $('#cardPanel'),
+  wechatQrImage: $('#wechatQrImage'),
+  wechatOrderCode: $('#wechatOrderCode'),
+  wechatCopyBtn: $('#wechatCopyBtn'),
+  wechatSubmitLink: $('#wechatSubmitLink'),
   checkoutStatus: $('#checkoutStatus'),
   checkoutBtn: $('#checkoutBtn'),
   upgradeActivateBtn: $('#upgradeActivateBtn'),
@@ -87,10 +96,12 @@ const state = {
   workerRunning: false,
   zipBusy: false,
   checkoutBusy: false,
-  webpSupported: true
+  webpSupported: true,
+  payMethod: 'wechat'
 };
 
 let settingsTimer = null;
+let wechatOrder = null;
 
 // ---------------------------------------------------------------------------
 // Tiny storage helpers (localStorage can be disabled, so never let it throw)
@@ -203,10 +214,95 @@ function setLanguage(lang, { persist = true } = {}) {
   refreshDynamicCopy();
 }
 
+const WECHAT_ORDER_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+function createWechatOrderCode() {
+  const bytes = new Uint8Array(8);
+  if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(bytes);
+  else for (let i = 0; i < bytes.length; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+  let chars = '';
+  for (let i = 0; i < bytes.length; i += 1) {
+    chars += WECHAT_ORDER_ALPHABET[bytes[i] % WECHAT_ORDER_ALPHABET.length];
+  }
+  return `KBFIT-WX-${chars.slice(0, 4)}-${chars.slice(4)}`;
+}
+
+function getWechatOrder() {
+  if (wechatOrder) return wechatOrder;
+  const ttlDays = Number(CONFIG.wechatPay?.orderTtlDays) || 7;
+  try {
+    const saved = JSON.parse(storage.get(CONFIG.storage.wechatOrder) || 'null');
+    if (
+      saved &&
+      typeof saved.code === 'string' &&
+      /^KBFIT-WX-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(saved.code) &&
+      Date.now() - Number(saved.createdAt || 0) < ttlDays * 86_400_000
+    ) {
+      wechatOrder = saved;
+      return wechatOrder;
+    }
+  } catch {
+    /* create a fresh order reference below */
+  }
+  wechatOrder = { code: createWechatOrderCode(), createdAt: Date.now() };
+  storage.set(CONFIG.storage.wechatOrder, JSON.stringify(wechatOrder));
+  return wechatOrder;
+}
+
+function clearWechatOrder() {
+  wechatOrder = null;
+  storage.remove(CONFIG.storage.wechatOrder);
+}
+
+function buildWechatIssueUrl(code) {
+  const support = String(CONFIG.supportUrl || '').trim().replace(/\/+$/, '');
+  const title = t('wechat.issueTitle', { code });
+  const body = [
+    `${t('wechat.orderLabel')}: ${code}`,
+    `${t('wechat.timeLabel')}: `,
+    '',
+    t('wechat.issueNote')
+  ].join('\n');
+  if (/\/issues$/i.test(support)) {
+    return `${support}/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  }
+  if (support) return support;
+  return `mailto:${CONFIG.supportEmail}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+
+function renderWechatPayment() {
+  const order = getWechatOrder();
+  if (els.wechatOrderCode) els.wechatOrderCode.textContent = order.code;
+  if (els.wechatSubmitLink) els.wechatSubmitLink.href = buildWechatIssueUrl(order.code);
+  if (els.wechatQrImage) {
+    els.wechatQrImage.alt = t('wechat.qrAlt');
+    const qrImage = (CONFIG.wechatPay && CONFIG.wechatPay.qrImage) || 'img/wechat-pay-qr.png';
+    if (els.wechatQrImage.getAttribute('src') !== qrImage) els.wechatQrImage.src = qrImage;
+  }
+}
+
+function selectPayMethod(method) {
+  const wechatAvailable = Boolean(CONFIG.wechatPay && CONFIG.wechatPay.enabled);
+  state.payMethod = method === 'card' || !wechatAvailable ? 'card' : 'wechat';
+  const card = state.payMethod === 'card';
+  els.payTabWechat.classList.toggle('is-active', !card);
+  els.payTabWechat.setAttribute('aria-pressed', String(!card));
+  els.payTabCard.classList.toggle('is-active', card);
+  els.payTabCard.setAttribute('aria-pressed', String(card));
+  els.wechatPanel.hidden = card;
+  els.cardPanel.hidden = !card;
+}
+
 function refreshDynamicCopy() {
   $$('[data-price]').forEach((element) => {
     element.textContent = CONFIG.price.display;
   });
+  $$('[data-wechat-price]').forEach((element) => {
+    element.textContent = (CONFIG.wechatPay && CONFIG.wechatPay.display) || '¥39';
+  });
+  const wechatAvailable = Boolean(CONFIG.wechatPay && CONFIG.wechatPay.enabled);
+  if (els.payTabWechat) els.payTabWechat.hidden = !wechatAvailable;
+  if (els.payMethods) els.payMethods.classList.toggle('pay-methods-single', !wechatAvailable);
   const contact = applySupportLinks(document);
   els.upgradeTitle.textContent = t('upgrade.title', {
     limit: CONFIG.limits.freeBatch
@@ -217,6 +313,7 @@ function refreshDynamicCopy() {
   });
   els.activateHint.textContent = t('activate.hint', { contact: contact.label });
   els.year.textContent = String(new Date().getFullYear());
+  renderWechatPayment();
 
   const webpBtn = els.formatGroup.querySelector('[data-format="image/webp"]');
   if (webpBtn) {
@@ -353,6 +450,8 @@ function openUpgradeDialog() {
   if (state.pro) return;
   if (els.upgradeDialog.open) return;
   setFormStatus(els.checkoutStatus, '');
+  renderWechatPayment();
+  selectPayMethod(CONFIG.wechatPay && CONFIG.wechatPay.enabled ? 'wechat' : 'card');
   showDialog(els.upgradeDialog);
 }
 
@@ -923,6 +1022,7 @@ async function activateLicense(rawKey) {
     state.pro = true;
     state.license = { key: canonicalKey, data: result.license };
     storage.set(CONFIG.storage.license, canonicalKey);
+    clearWechatOrder();
     renderProUi();
     renderUsage();
     renderSummary();
@@ -945,6 +1045,7 @@ async function initLicense() {
       key: LICENSE_PREFIX + licenseBodyFromInput(saved),
       data: result.license
     };
+    clearWechatOrder();
     renderProUi();
     renderUsage();
     renderSummary();
@@ -980,6 +1081,12 @@ function bindEvents() {
   els.proCheckoutBtn.addEventListener('click', openUpgradeDialog);
   els.activateLink.addEventListener('click', openActivateDialog);
   els.checkoutBtn.addEventListener('click', startCheckout);
+  els.payTabWechat.addEventListener('click', () => selectPayMethod('wechat'));
+  els.payTabCard.addEventListener('click', () => selectPayMethod('card'));
+  els.wechatCopyBtn.addEventListener('click', async () => {
+    const ok = await copyText(getWechatOrder().code);
+    showToast(ok ? t('wechat.copied') : t('toast.copyFailed'), ok ? '' : 'error');
+  });
   els.upgradeActivateBtn.addEventListener('click', () => {
     closeDialog(els.upgradeDialog);
     openActivateDialog();

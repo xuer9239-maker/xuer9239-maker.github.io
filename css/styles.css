@@ -1917,6 +1917,32 @@ input[type='number']::-webkit-outer-spin-button {
   color: rgba(244, 241, 231, 0.66);
 }
 
+.price-or {
+  color: rgba(244, 241, 231, 0.42);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.price-wx {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid rgba(216, 255, 62, 0.32);
+  border-radius: 999px;
+  background: rgba(216, 255, 62, 0.08);
+  color: rgba(244, 241, 231, 0.82);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.price-wx strong {
+  color: var(--lime);
+  font-size: 13px;
+  font-weight: 750;
+}
+
 .price-includes {
   margin: 0 0 11px;
   color: rgba(244, 241, 231, 0.82);
@@ -2550,6 +2576,214 @@ input[type='number']::-webkit-outer-spin-button {
   color: var(--muted);
   font-size: 11px;
   font-weight: 600;
+}
+
+.modal-upgrade {
+  width: min(560px, calc(100% - 30px));
+}
+
+.pay-methods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  margin: 0 0 15px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.pay-methods-single {
+  grid-template-columns: 1fr;
+}
+
+.pay-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 40px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pay-tab strong {
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pay-tab.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 6px 14px -8px rgba(20, 23, 16, 0.5);
+}
+
+.pay-tab.is-active strong {
+  color: var(--lime);
+}
+
+.pay-tab-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #23c674;
+  box-shadow: 0 0 0 3px rgba(35, 198, 116, 0.14);
+}
+
+.pay-tab:focus-visible {
+  outline-offset: 1px;
+}
+
+.pay-panel {
+  margin-bottom: 4px;
+}
+
+.pay-panel .btn-block {
+  margin-top: 0;
+}
+
+.wechat-layout {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.wechat-qr {
+  margin: 0;
+  padding: 5px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow: 0 20px 36px -30px rgba(20, 23, 16, 0.35);
+}
+
+.wechat-qr img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.wechat-instructions {
+  min-width: 0;
+}
+
+.wechat-badge {
+  display: inline-block;
+  margin: 0 0 9px;
+  padding: 4px 8px;
+  border: 1px solid rgba(20, 23, 16, 0.15);
+  border-radius: 999px;
+  background: rgba(216, 255, 62, 0.45);
+  color: var(--ink-soft);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.wechat-steps {
+  margin: 0 0 12px;
+  padding-left: 17px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.wechat-steps li {
+  margin-bottom: 6px;
+  padding-left: 2px;
+}
+
+.wechat-steps li::marker {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.wechat-order {
+  padding: 9px 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper);
+}
+
+.wechat-order-label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.wechat-order-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wechat-order code {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  word-break: break-all;
+}
+
+.copy-code-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink-soft);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.copy-code-btn:hover {
+  border-color: var(--ink);
+  background: var(--lime);
+}
+
+.wechat-warning {
+  margin: 13px 0 10px;
+  padding: 9px 11px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.55;
 }
 
 .form-status {
@@ -3275,6 +3509,31 @@ html[lang='zh-CN'] .usecases-title {
     min-width: 0;
     transform: scale(0.88);
     transform-origin: right top;
+  }
+}
+
+@media (max-width: 620px) {
+  .pay-tab {
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .pay-tab strong {
+    font-size: 11px;
+  }
+
+  .wechat-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .wechat-qr {
+    width: min(100%, 232px);
+    margin: 0 auto;
+  }
+
+  .wechat-badge {
+    margin-top: 0;
   }
 }
 

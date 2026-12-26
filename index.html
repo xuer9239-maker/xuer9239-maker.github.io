@@ -30,12 +30,20 @@
         "operatingSystem": "Any modern web browser",
         "url": "https://xuer9239-maker.github.io/",
         "description": "A privacy-first browser image compressor that fits JPG, PNG and WebP images under an exact KB limit.",
-        "offers": {
-          "@type": "Offer",
-          "price": "9",
-          "priceCurrency": "USD",
-          "description": "KBfit Pro lifetime license (one-time payment)"
-        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "9",
+            "priceCurrency": "USD",
+            "description": "KBfit Pro lifetime license — card checkout in USD"
+          },
+          {
+            "@type": "Offer",
+            "price": "39",
+            "priceCurrency": "CNY",
+            "description": "KBfit Pro lifetime license — WeChat Pay, manually fulfilled"
+          }
+        ],
         "featureList": [
           "Compress images to an exact KB target in the browser",
           "No uploads, no account, no watermark",
@@ -65,7 +73,7 @@
           {
             "@type": "Question",
             "name": "How does the Pro license work?",
-            "acceptedAnswer": { "@type": "Answer", "text": "After checkout, a signed license key is shown on the success page. It is verified offline in the browser using public-key cryptography. One key works on all your devices and does not expire." }
+            "acceptedAnswer": { "@type": "Answer", "text": "KBfit Pro can be bought by card through Stripe, where the signed license key is shown on the success page, or by WeChat Pay: scan the QR in the Pro dialog, pay ¥39, then submit your order reference via the support link. We verify the payment manually and reply with the key. Either way it is verified offline in the browser using public-key cryptography, works on all your devices, and does not expire." }
           }
         ]
       }
@@ -379,7 +387,12 @@
               <h3 data-i18n="pricing.pro.name">Pro</h3>
               <p class="price-tagline" data-i18n="pricing.pro.tagline">For the whole pile.</p>
             </header>
-            <p class="price"><span class="price-amount" data-price>$9</span><span class="price-per" data-i18n="pricing.pro.per">one-time · yours for life</span></p>
+            <p class="price">
+              <span class="price-amount" data-price>$9</span>
+              <span class="price-per" data-i18n="pricing.pro.per">one-time · yours for life</span>
+              <span class="price-or" data-i18n="pricing.or">or</span>
+              <span class="price-wx"><span data-i18n="pricing.wechatLabel">WeChat Pay</span> <strong data-wechat-price>¥39</strong></span>
+            </p>
             <p class="price-includes" data-i18n="pricing.pro.includes">Everything in Free, plus:</p>
             <ul class="feature-list">
               <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.3 3.3 7.7-7.7"/></svg><span data-i18n="pricing.pro.f1">Up to 50 images per batch</span></li>
@@ -586,7 +599,7 @@
   </template>
 
   <!-- ───────────────────────── DIALOGS ───────────────────────── -->
-  <dialog id="upgradeDialog" class="modal" aria-labelledby="upgradeTitle">
+  <dialog id="upgradeDialog" class="modal modal-upgrade" aria-labelledby="upgradeTitle">
     <button type="button" class="modal-x" data-close-dialog data-i18n-aria-label="a11y.closeDialog" aria-label="Close dialog">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
     </button>
@@ -595,9 +608,52 @@
     </div>
     <h2 id="upgradeTitle">Need more than 3 at once?</h2>
     <p class="modal-copy" id="upgradeBody">Free batches hold up to 3 images. Pro raises the limit to 50 and adds one-click ZIP downloads — one payment, no subscription.</p>
-    <div class="modal-price"><strong data-price>$9</strong><span data-i18n="upgrade.priceMeta">one-time · no subscription</span></div>
-    <p id="checkoutStatus" class="form-status" role="status" aria-live="polite"></p>
-    <button type="button" class="btn btn-lime btn-block" id="checkoutBtn"><span data-i18n="upgrade.cta">Get KBfit Pro</span></button>
+
+    <div class="pay-methods" id="payMethods" role="group" data-i18n-aria-label="upgrade.payMethodsAria" aria-label="Payment method">
+      <button type="button" class="pay-tab is-active" id="payTabWechat" aria-pressed="true">
+        <span class="pay-tab-dot" aria-hidden="true"></span>
+        <span data-i18n="upgrade.tabWechat">WeChat Pay</span>
+        <strong data-wechat-price>¥39</strong>
+      </button>
+      <button type="button" class="pay-tab" id="payTabCard" aria-pressed="false">
+        <span data-i18n="upgrade.tabCard">Card via Stripe</span>
+        <strong data-price>$9</strong>
+      </button>
+    </div>
+
+    <div id="wechatPanel" class="pay-panel">
+      <div class="wechat-layout">
+        <figure class="wechat-qr">
+          <img id="wechatQrImage" src="img/wechat-pay-qr.png" width="808" height="878" alt="WeChat Pay QR code" loading="lazy">
+        </figure>
+        <div class="wechat-instructions">
+          <p class="wechat-badge" data-i18n="wechat.manualBadge">Manual key delivery</p>
+          <ol class="wechat-steps">
+            <li data-i18n="wechat.step1">Scan the QR code with WeChat and pay the amount shown. If WeChat lets you add a note, add your order reference.</li>
+            <li data-i18n="wechat.step2">After paying, submit your order reference. We check the payment by hand and reply with your license key.</li>
+          </ol>
+          <div class="wechat-order">
+            <span class="wechat-order-label" data-i18n="wechat.orderLabel">Order reference</span>
+            <div class="wechat-order-row">
+              <code id="wechatOrderCode">—</code>
+              <button type="button" class="copy-code-btn" id="wechatCopyBtn" data-i18n-aria-label="wechat.copyOrder" aria-label="Copy order reference">
+                <span data-i18n="wechat.copyShort">Copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="wechat-warning" data-i18n="wechat.warning">Public issue: share only the order reference and approximate payment time. Never post screenshots, your real name, or payment numbers.</p>
+      <a class="btn btn-lime btn-block" id="wechatSubmitLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="wechat.submit">I've paid — submit my order reference</a>
+      <p class="modal-note" data-i18n="wechat.help">We verify each payment manually. No card details are ever needed.</p>
+    </div>
+
+    <div id="cardPanel" class="pay-panel" hidden>
+      <p class="modal-copy" data-i18n="upgrade.cardCopy">Pay by card or wallet through Stripe. After payment, your license key appears on the success page and is activated automatically.</p>
+      <p id="checkoutStatus" class="form-status" role="status" aria-live="polite"></p>
+      <button type="button" class="btn btn-outline btn-block" id="checkoutBtn"><span data-i18n="upgrade.ctaCard">Continue to card checkout</span></button>
+    </div>
+
     <button type="button" class="text-btn" id="upgradeActivateBtn" data-i18n="upgrade.already">Already have a key?</button>
     <button type="button" class="text-btn" data-close-dialog data-i18n="upgrade.later">Maybe later</button>
     <p class="modal-note" data-i18n="upgrade.note">One-time payment · no auto-renewal · 14-day money-back guarantee</p>

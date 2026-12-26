@@ -8,6 +8,16 @@ export const CONFIG = Object.freeze({
     amount: 9,
     currency: 'USD'
   },
+  // WeChat Pay is collected into the owner's WeChat collection code and fulfilled manually.
+  // Replace qrImage if the code changes. Set enabled:false to hide this payment option.
+  wechatPay: {
+    enabled: true,
+    display: '¥39',
+    amount: 39,
+    currency: 'CNY',
+    qrImage: 'img/wechat-pay-qr.png',
+    orderTtlDays: 7
+  },
   limits: {
     freeBatch: 3,
     proBatch: 50,
@@ -24,7 +34,8 @@ export const CONFIG = Object.freeze({
   storage: {
     prefs: 'kbfit-prefs-v1',
     license: 'kbfit-license-v1',
-    lang: 'kbfit-lang'
+    lang: 'kbfit-lang',
+    wechatOrder: 'kbfit-wechat-order-v1'
   },
   // Automated mode uses /api/checkout (Stripe Checkout through server.mjs).
   // Optional fallback: a Stripe Payment Link or other checkout URL.
