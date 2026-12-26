@@ -276,7 +276,7 @@ function renderWechatPayment() {
   if (els.wechatSubmitLink) els.wechatSubmitLink.href = buildWechatIssueUrl(order.code);
   if (els.wechatQrImage) {
     els.wechatQrImage.alt = t('wechat.qrAlt');
-    const qrImage = (CONFIG.wechatPay && CONFIG.wechatPay.qrImage) || 'img/wechat-pay-qr.png';
+    const qrImage = (CONFIG.wechatPay && CONFIG.wechatPay.qrImage) || 'img/wechat-pay-qr.webp';
     if (els.wechatQrImage.getAttribute('src') !== qrImage) els.wechatQrImage.src = qrImage;
   }
 }

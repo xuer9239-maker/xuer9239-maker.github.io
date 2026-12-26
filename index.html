@@ -74,6 +74,11 @@
             "@type": "Question",
             "name": "How does the Pro license work?",
             "acceptedAnswer": { "@type": "Answer", "text": "KBfit Pro can be bought by card through Stripe, where the signed license key is shown on the success page, or by WeChat Pay: scan the QR in the Pro dialog, pay ¥39, then submit your order reference via the support link. We verify the payment manually and reply with the key. Either way it is verified offline in the browser using public-key cryptography, works on all your devices, and does not expire." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I pay with WeChat Pay?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Open the Pro dialog, choose the WeChat Pay tab, scan the QR and pay ¥39. Then use the button in that panel to submit your order reference — this opens a free GitHub sign-in and a public issue, so never post payment screenshots, real names or transaction numbers there. We check the payment by hand and reply with your lifetime license key." }
           }
         ]
       }
@@ -210,7 +215,7 @@
             </div>
 
             <div class="empty-state" id="emptyState">
-              <button type="button" class="dropzone" id="dropzone" data-i18n-aria-label="tool.dropAria" aria-label="Add images to compress">
+                  <button type="button" class="dropzone" id="dropzone">
                 <span class="dz-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v4.5h16V15"/></svg>
                 </span>
@@ -427,6 +432,12 @@
           <p class="section-lede" data-i18n="guides.sub">Plain-English guides for everyday upload caps — each one opens the compressor with the right preset.</p>
         </div>
         <div class="guide-grid">
+          <a class="guide-card guide-card-lime reveal" href="compress-to-10kb.html">
+            <span class="guide-size">10<small>KB</small></span>
+            <h3 data-i18n="guides.g10.title">Compress to 10 KB</h3>
+            <p data-i18n="guides.g10.desc">Tiny limits for small photos and signatures.</p>
+            <span class="guide-open" data-i18n="guides.open">Open preset →</span>
+          </a>
           <a class="guide-card reveal" href="compress-to-20kb.html">
             <span class="guide-size">20<small>KB</small></span>
             <h3 data-i18n="guides.g20.title">Compress to 20 KB</h3>
@@ -439,6 +450,12 @@
             <p data-i18n="guides.g30.desc">Strict limits on exam and ID photos.</p>
             <span class="guide-open" data-i18n="guides.open">Open preset →</span>
           </a>
+          <a class="guide-card reveal" href="compress-to-40kb.html">
+            <span class="guide-size">40<small>KB</small></span>
+            <h3 data-i18n="guides.g40.title">Compress to 40 KB</h3>
+            <p data-i18n="guides.g40.desc">Mid-range caps on visa and exam forms.</p>
+            <span class="guide-open" data-i18n="guides.open">Open preset →</span>
+          </a>
           <a class="guide-card guide-card-lime reveal" href="compress-to-50kb.html">
             <span class="guide-size">50<small>KB</small></span>
             <h3 data-i18n="guides.g50.title">Compress to 50 KB</h3>
@@ -449,6 +466,12 @@
             <span class="guide-size">100<small>KB</small></span>
             <h3 data-i18n="guides.g100.title">Compress to 100 KB</h3>
             <p data-i18n="guides.g100.desc">A common ceiling for job applications.</p>
+            <span class="guide-open" data-i18n="guides.open">Open preset →</span>
+          </a>
+          <a class="guide-card reveal" href="compress-to-150kb.html">
+            <span class="guide-size">150<small>KB</small></span>
+            <h3 data-i18n="guides.g150.title">Compress to 150 KB</h3>
+            <p data-i18n="guides.g150.desc">The middle ground between 100 and 200 KB.</p>
             <span class="guide-open" data-i18n="guides.open">Open preset →</span>
           </a>
           <a class="guide-card guide-card-ink reveal" href="compress-to-200kb.html">
@@ -526,6 +549,10 @@
           <details class="faq-item">
             <summary><span data-i18n="faq.q8">Can I use the compressed images commercially?</span><span class="faq-plus" aria-hidden="true"></span></summary>
             <div class="faq-answer"><p data-i18n="faq.a8">Of course. Your images and the compressed results are yours. KBfit doesn’t add watermarks or claim any rights over your files.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q9">Can I pay with WeChat Pay?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p data-i18n="faq.a9">Yes. Open the Pro dialog, choose the WeChat Pay tab, scan the QR and pay ¥39. Then use the button in that panel to submit your order reference (this opens a free GitHub account sign-in and a public issue — never post payment screenshots, real names or transaction numbers there). We check the payment by hand and reply with your lifetime license key. Prefer card? Choose the Card via Stripe tab when checkout is connected.</p></div>
           </details>
         </div>
       </div>
@@ -624,7 +651,7 @@
     <div id="wechatPanel" class="pay-panel">
       <div class="wechat-layout">
         <figure class="wechat-qr">
-          <img id="wechatQrImage" src="img/wechat-pay-qr.png" width="808" height="878" alt="WeChat Pay QR code">
+          <img id="wechatQrImage" src="img/wechat-pay-qr.webp" width="808" height="878" alt="WeChat Pay QR code" loading="lazy">
         </figure>
         <div class="wechat-instructions">
           <p class="wechat-badge" data-i18n="wechat.manualBadge">Manual key delivery</p>
