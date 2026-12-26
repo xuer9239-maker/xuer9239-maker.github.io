@@ -15,7 +15,7 @@ export const CONFIG = Object.freeze({
     display: '¥39',
     amount: 39,
     currency: 'CNY',
-    qrImage: 'img/wechat-pay-qr.webp',
+    qrImage: 'img/wechat-pay-qr.webp?v=2',
     orderTtlDays: 7
   },
   limits: {
